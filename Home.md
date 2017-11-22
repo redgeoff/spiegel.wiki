@@ -1,3 +1,3 @@
 Welcome to the spiegel wiki!
 
-FAQs
+## [FAQs](https://github.com/redgeoff/spiegel/wiki/FAQs)
