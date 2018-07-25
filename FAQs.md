@@ -4,7 +4,7 @@ These errors are completely normal and are nothing with which to be concerned. Y
 
 ### Why do we still need Spiegel even though CouchDB 2.1 has a replicator scheduler?
 
-Great question! I'm planning on doing a detailed writeup on this soon. For now, the summary is that you'll want to use Spiegel if you have a lot of databases, e.g. over 500, and only have a select segment of these databases changing at any given time. The new _replicator scheduler in CouchDB 2.1 is really cool, but:
+Great question! The summary is that you'll want to use Spiegel if you have a lot of databases, e.g. over 500, and only have a select segment of these databases changing at any given time. The new _replicator scheduler in CouchDB 2.1 is really cool, but:
 
 1. It is not yet intelligent enough to only replicate the databases that are changing. So, if you have 10,000 databases and only say 100 are changing at any given time then it will still try to replicate all 10,000 databases. This leads to a lot of latency if you are expecting the 100 active databases to receive timely replications.
 2. This scheduler uses a round robin selection, which means that it can take a long time for the replicator to randomly select the segment of databases (say the 100) that you are really interested in.
